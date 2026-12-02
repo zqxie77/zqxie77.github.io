@@ -3,6 +3,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 1 * * *" # 09:17 Asia/Shanghai
   workflow_dispatch:
 
 permissions:
@@ -27,7 +29,21 @@ jobs:
 
       - run: npm ci
 
+      - name: Fetch PeopleSearchBench stars
+        id: people-search-bench
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          stars=$(curl --fail --silent --show-error --retry 3 --retry-max-time 30 --max-time 10 \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            https://api.github.com/repos/LessieAI/people-search-bench \
+            | jq -er '.stargazers_count | select(type == "number" and . >= 0 and floor == .)')
+          printf 'count=%s\n' "$stars" >> "$GITHUB_OUTPUT"
+
       - run: npm run build
+        env:
+          PEOPLE_SEARCH_BENCH_STARS: ${{ steps.people-search-bench.outputs.count }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

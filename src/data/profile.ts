@@ -235,7 +235,7 @@ export const publications: Publication[] = [
     year: 2026,
     track: "Industry",
     type: "conference",
-    githubStars: 154,
+    githubStars: Number(process.env.PEOPLE_SEARCH_BENCH_STARS ?? "159"),
     links: {
       paper: "https://aclanthology.org/2026.emnlp-industry.66/",
       code: "https://github.com/LessieAI/people-search-bench",
