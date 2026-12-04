@@ -17,7 +17,7 @@ export const profile = {
     "Agentic Reinforcement Learning in complex interactive environments, with applications in tool-use, deep research, and code agents.",
   /** Venues named in the About Me paragraph. */
   highlightVenues: ["ACL", "EMNLP", "AAAI", "TOIS"],
-  lastUpdated: "2026-11-25",
+  lastUpdated: "2026-12-04",
   visitorCounter: {
     href: "https://www.easycounter.com/",
     src: "https://www.easycounter.com/counter.php?zexie",
@@ -112,7 +112,7 @@ export type Publication = {
   bibtex?: string;
 };
 
-/** Newest first by paper acceptance, preprint posting, or model release date. */
+/** Generally newest first by paper acceptance, preprint posting, or model release date. */
 export const publications: Publication[] = [
   {
     title: "Hy4 flash",
@@ -247,6 +247,30 @@ export const publications: Publication[] = [
       website: "Lessie AI",
       productHunt: "Product Hunt (2nd on launch day)",
     },
+  },
+  {
+    title: "LingSante-3.1-flash",
+    authors: ["inclusionAI"],
+    venue: "Model Release",
+    year: 2026,
+    type: "release",
+    url: "https://huggingface.co/inclusionAI/LingSante-3.1-flash",
+    links: {
+      website: "https://huggingface.co/inclusionAI/LingSante-3.1-flash",
+    },
+    linkLabels: { website: "Hugging Face" },
+  },
+  {
+    title: "Ling-3.0-flash-Sante",
+    authors: ["inclusionAI"],
+    venue: "Model Release",
+    year: 2026,
+    type: "release",
+    url: "https://huggingface.co/inclusionAI/Ling-3.0-flash-Sante",
+    links: {
+      website: "https://huggingface.co/inclusionAI/Ling-3.0-flash-Sante",
+    },
+    linkLabels: { website: "Hugging Face" },
   },
   {
     title:
