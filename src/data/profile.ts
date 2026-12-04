@@ -173,41 +173,6 @@ export const publications: Publication[] = [
   },
   {
     title:
-      "PeopleSearchBench: Evaluating AI-Powered People Search Platforms with Criteria-Grounded Verification",
-    authors: [
-      "Tianyu Shi",
-      "Wei Wang",
-      "Zequn Xie",
-      "Shuai Zhang",
-      "Boyang Xia",
-      "Chenyu Zeng",
-      "Qi Zhang",
-      "Lynn Ai",
-      "Yaqi Yu",
-      "Kaiming Zhang",
-      "Feiyue Tang",
-      "Zhenyu Yu",
-      "Lei Ding",
-    ],
-    venue: "EMNLP",
-    year: 2026,
-    track: "Industry",
-    type: "conference",
-    githubStars: Number(process.env.PEOPLE_SEARCH_BENCH_STARS ?? "159"),
-    links: {
-      paper: "https://aclanthology.org/2026.emnlp-industry.66/",
-      code: "https://github.com/LessieAI/people-search-bench",
-      website: "https://lessie.ai/",
-      productHunt: "https://www.producthunt.com/products/lessie-ai-2/awards",
-    },
-    linkLabels: {
-      code: "GitHub",
-      website: "Lessie AI",
-      productHunt: "Product Hunt (2nd on launch day)",
-    },
-  },
-  {
-    title:
       "SlimSearcher: Training Efficiency-Aware Web Agents via Adaptive Reward Gating",
     authors: [
       "Zequn Xie†",
@@ -270,6 +235,41 @@ export const publications: Publication[] = [
     type: "preprint",
     links: {
       paper: "https://arxiv.org/abs/2611.17041",
+    },
+  },
+  {
+    title:
+      "PeopleSearchBench: Evaluating AI-Powered People Search Platforms with Criteria-Grounded Verification",
+    authors: [
+      "Tianyu Shi",
+      "Wei Wang",
+      "Zequn Xie",
+      "Shuai Zhang",
+      "Boyang Xia",
+      "Chenyu Zeng",
+      "Qi Zhang",
+      "Lynn Ai",
+      "Yaqi Yu",
+      "Kaiming Zhang",
+      "Feiyue Tang",
+      "Zhenyu Yu",
+      "Lei Ding",
+    ],
+    venue: "EMNLP",
+    year: 2026,
+    track: "Industry",
+    type: "conference",
+    githubStars: Number(process.env.PEOPLE_SEARCH_BENCH_STARS ?? "159"),
+    links: {
+      paper: "https://aclanthology.org/2026.emnlp-industry.66/",
+      code: "https://github.com/LessieAI/people-search-bench",
+      website: "https://lessie.ai/",
+      productHunt: "https://www.producthunt.com/products/lessie-ai-2/awards",
+    },
+    linkLabels: {
+      code: "GitHub",
+      website: "Lessie AI",
+      productHunt: "Product Hunt (2nd on launch day)",
     },
   },
   {
