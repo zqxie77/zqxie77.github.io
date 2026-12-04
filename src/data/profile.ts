@@ -134,28 +134,6 @@ export const publications: Publication[] = [
 }`,
   },
   {
-    title: "From Delegation to Coordination: Learning Efficient Multi-Agent Deep Research",
-    authors: [
-      "Yuyang Wu†",
-      "Yang Liu†",
-      "Zequn Xie†",
-      "Junjie Wang",
-      "Dan Yang",
-      "Zhehao Tan",
-      "Ding-Chu Zhang",
-      "Junming Yang",
-      "Yue Shen",
-      "Jian Wang",
-      "Jinjie Gu",
-    ],
-    venue: "arXiv",
-    year: 2026,
-    type: "preprint",
-    links: {
-      paper: "https://arxiv.org/abs/2611.17041",
-    },
-  },
-  {
     title: "Hy4",
     authors: ["Tencent Hy Team"],
     venue: "Model Release",
@@ -271,6 +249,28 @@ export const publications: Publication[] = [
       website: "https://huggingface.co/inclusionAI/Ling-3.0-flash-Sante",
     },
     linkLabels: { website: "Hugging Face" },
+  },
+  {
+    title: "From Delegation to Coordination: Learning Efficient Multi-Agent Deep Research",
+    authors: [
+      "Yuyang Wu†",
+      "Yang Liu†",
+      "Zequn Xie†",
+      "Junjie Wang",
+      "Dan Yang",
+      "Zhehao Tan",
+      "Ding-Chu Zhang",
+      "Junming Yang",
+      "Yue Shen",
+      "Jian Wang",
+      "Jinjie Gu",
+    ],
+    venue: "arXiv",
+    year: 2026,
+    type: "preprint",
+    links: {
+      paper: "https://arxiv.org/abs/2611.17041",
+    },
   },
   {
     title:
