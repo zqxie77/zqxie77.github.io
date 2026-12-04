@@ -173,26 +173,6 @@ export const publications: Publication[] = [
   },
   {
     title:
-      "SlimSearcher: Training Efficiency-Aware Web Agents via Adaptive Reward Gating",
-    authors: [
-      "Zequn Xie†",
-      "Junjie Wang†",
-      "Dan Yang",
-      "Jie Feng",
-      "Yue Shen",
-      "Jian Wang",
-      "Jinjie Gu",
-    ],
-    venue: "EMNLP",
-    year: 2026,
-    type: "conference",
-    links: {
-      paper: "https://aclanthology.org/2026.findings-emnlp.517/",
-      code: "https://github.com/AQ-MedAI/AntAFu-DeepResearch",
-    },
-  },
-  {
-    title:
       "PeopleSearchBench: Evaluating AI-Powered People Search Platforms with Criteria-Grounded Verification",
     authors: [
       "Tianyu Shi",
@@ -224,6 +204,26 @@ export const publications: Publication[] = [
       code: "GitHub",
       website: "Lessie AI",
       productHunt: "Product Hunt (2nd on launch day)",
+    },
+  },
+  {
+    title:
+      "SlimSearcher: Training Efficiency-Aware Web Agents via Adaptive Reward Gating",
+    authors: [
+      "Zequn Xie†",
+      "Junjie Wang†",
+      "Dan Yang",
+      "Jie Feng",
+      "Yue Shen",
+      "Jian Wang",
+      "Jinjie Gu",
+    ],
+    venue: "EMNLP",
+    year: 2026,
+    type: "conference",
+    links: {
+      paper: "https://aclanthology.org/2026.findings-emnlp.517/",
+      code: "https://github.com/AQ-MedAI/AntAFu-DeepResearch",
     },
   },
   {
