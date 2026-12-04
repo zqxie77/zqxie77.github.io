@@ -294,6 +294,31 @@ export const publications: Publication[] = [
     },
   },
   {
+    title: "WebClipper: Efficient Evolution of Web Agents with Graph-based Trajectory Pruning",
+    authors: [
+      "Junjie Wang",
+      "Zequn Xie",
+      "Dan Yang",
+      "Jie Feng",
+      "Yue Shen",
+      "Duolin Sun",
+      "Meixiu Long",
+      "Yihan Jiao",
+      "Zhehao Tan",
+      "Jian Wang",
+      "Peng Wei",
+      "Jinjie Gu",
+    ],
+    venue: "ACL",
+    year: 2026,
+    track: "Main",
+    type: "conference",
+    links: {
+      paper: "https://aclanthology.org/2026.acl-long.988/",
+      code: "https://github.com/AQ-MedAI/AntAFu-DeepResearch/tree/main/WebClipper",
+    },
+  },
+  {
     title:
       "DPDV: Dual-Pathway and Dual-View Representation Learning for Bridging Information Asymmetry",
     authors: ["Zequn Xie", "Xin Liu", "Fangming Feng", "Boyun Zhang", "Tao Jin"],
