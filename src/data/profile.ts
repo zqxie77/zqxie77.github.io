@@ -17,7 +17,7 @@ export const profile = {
     "Agentic Reinforcement Learning in complex interactive environments, with applications in tool-use, deep research, and code agents.",
   /** Venues named in the About Me paragraph. */
   highlightVenues: ["ACL", "EMNLP", "AAAI", "TOIS"],
-  lastUpdated: "2026-12-04",
+  lastUpdated: "2026-12-08",
   visitorCounter: {
     href: "https://www.easycounter.com/",
     src: "https://www.easycounter.com/counter.php?zexie",
@@ -112,8 +112,21 @@ export type Publication = {
   bibtex?: string;
 };
 
-/** Generally newest first by paper acceptance, preprint posting, or model release date. */
+/** Generally newest first by paper acceptance, preprint posting, or public release date. */
 export const publications: Publication[] = [
+  {
+    title: "Humanity's Endless Exam: A Co-Evolving Benchmark for Proposing and Solving Open Problems",
+    authors: ["HEE Contributors"],
+    venue: "Open-Source Project",
+    year: 2026,
+    type: "release",
+    url: "https://halley-lab.github.io/hee/",
+    links: {
+      code: "https://github.com/Halley-Lab/hee",
+      website: "https://halley-lab.github.io/hee/",
+    },
+    linkLabels: { code: "GitHub", website: "Project Page" },
+  },
   {
     title: "Hy4 flash",
     authors: ["Tencent Hy Team"],
