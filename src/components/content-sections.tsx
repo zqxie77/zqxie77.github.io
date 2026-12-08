@@ -12,8 +12,8 @@ import {
   honorsAndAwards,
   isCoFirst,
   news,
-  openSourceProjects,
   profile,
+  projects,
   publications,
   service,
 } from "@/data/profile";
@@ -150,6 +150,7 @@ function PublicationEntry({ pub }: { pub: Publication }) {
         <span className="font-medium text-[#2f3437]">{pub.title}</span>
       )}
       , <Authors authors={pub.authors} />
+      {pub.role && <span className="whitespace-nowrap"> ({pub.role})</span>}
       {links.length > 0 || pub.bibtex ? (
         <>
           {" "}
@@ -197,14 +198,14 @@ export function PublicationsSection() {
   );
 }
 
-export function OpenSourceProjectsSection() {
+export function ProjectsSection() {
   return (
     <section id="projects" aria-labelledby="projects-title">
       <SectionTitle id="projects" emoji="🛠️">
-        Open-Source Projects
+        Projects
       </SectionTitle>
       <ul translate="no" className="notranslate list-disc space-y-2.5 pl-6">
-        {openSourceProjects.map((project) => (
+        {projects.map((project) => (
           <PublicationEntry key={project.title} pub={project} />
         ))}
       </ul>

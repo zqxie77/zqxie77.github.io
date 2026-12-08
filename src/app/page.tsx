@@ -4,7 +4,7 @@ import {
   EducationSection,
   HonorsAndAwardsSection,
   NewsSection,
-  OpenSourceProjectsSection,
+  ProjectsSection,
   PublicationsSection,
   ServiceSection,
 } from "@/components/content-sections";
@@ -21,7 +21,7 @@ export default function Home() {
           <AboutSection />
           <NewsSection />
           <PublicationsSection />
-          <OpenSourceProjectsSection />
+          <ProjectsSection />
           <EducationSection />
           <HonorsAndAwardsSection />
           <ServiceSection />

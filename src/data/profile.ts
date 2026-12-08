@@ -95,6 +95,7 @@ export type Publication = {
   title: string;
   /** Append "†" to a name to mark co-first authorship. */
   authors: string[];
+  role?: string;
   venue?: string;
   year: number;
   /** Shown inside the venue badge, e.g. "Main". */
@@ -112,7 +113,17 @@ export type Publication = {
   bibtex?: string;
 };
 
-export const openSourceProjects: Publication[] = [
+export const projects: Publication[] = [
+  {
+    title: "3DGameAgentBench: Benchmarking Coding Agents on Iterative Multi-Turn 3D Game Development",
+    authors: ["Zequn Xie"],
+    role: "Core Team",
+    year: 2026,
+    type: "release",
+    url: "https://3dgameagentbench.github.io/",
+    links: { website: "https://3dgameagentbench.github.io/team.html" },
+    linkLabels: { website: "Team" },
+  },
   {
     title: "Humanity's Endless Exam: A Co-Evolving Benchmark for Proposing and Solving Open Problems",
     authors: ["HEE Contributors"],
