@@ -15,6 +15,7 @@ const NAV_ITEMS = [
   { id: "about-me", label: "About Me" },
   { id: "news", label: "News" },
   { id: "publications", label: "Publications" },
+  { id: "projects", label: "Projects" },
   { id: "education", label: "Education" },
   { id: "honors-and-awards", label: "Honors and Awards" },
   { id: "service", label: "Academic Service" },
@@ -69,7 +70,7 @@ export function Masthead() {
 
         <nav
           aria-label="Sections"
-          className="flex min-w-0 flex-1 items-center gap-x-7 text-[0.93rem]"
+          className="flex min-w-0 flex-1 items-center gap-x-7 text-[0.93rem] md:gap-x-4 lg:gap-x-7"
         >
           {NAV_ITEMS.map(({ id, label }, i) => (
             <a

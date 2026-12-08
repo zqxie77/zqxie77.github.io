@@ -12,6 +12,7 @@ import {
   honorsAndAwards,
   isCoFirst,
   news,
+  openSourceProjects,
   profile,
   publications,
   service,
@@ -190,6 +191,21 @@ export function PublicationsSection() {
       <ul translate="no" className="notranslate list-disc space-y-2.5 pl-6">
         {publications.map((pub) => (
           <PublicationEntry key={pub.title} pub={pub} />
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export function OpenSourceProjectsSection() {
+  return (
+    <section id="projects" aria-labelledby="projects-title">
+      <SectionTitle id="projects" emoji="🛠️">
+        Open-Source Projects
+      </SectionTitle>
+      <ul translate="no" className="notranslate list-disc space-y-2.5 pl-6">
+        {openSourceProjects.map((project) => (
+          <PublicationEntry key={project.title} pub={project} />
         ))}
       </ul>
     </section>

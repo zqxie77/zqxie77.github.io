@@ -95,7 +95,7 @@ export type Publication = {
   title: string;
   /** Append "†" to a name to mark co-first authorship. */
   authors: string[];
-  venue: string;
+  venue?: string;
   year: number;
   /** Shown inside the venue badge, e.g. "Main". */
   track?: string;
@@ -112,12 +112,10 @@ export type Publication = {
   bibtex?: string;
 };
 
-/** Generally newest first by paper acceptance, preprint posting, or public release date. */
-export const publications: Publication[] = [
+export const openSourceProjects: Publication[] = [
   {
     title: "Humanity's Endless Exam: A Co-Evolving Benchmark for Proposing and Solving Open Problems",
     authors: ["HEE Contributors"],
-    venue: "Open-Source Project",
     year: 2026,
     type: "release",
     url: "https://halley-lab.github.io/hee/",
@@ -127,6 +125,10 @@ export const publications: Publication[] = [
     },
     linkLabels: { code: "GitHub", website: "Project Page" },
   },
+];
+
+/** Generally newest first by paper acceptance, preprint posting, or public release date. */
+export const publications: Publication[] = [
   {
     title: "Hy4 flash",
     authors: ["Tencent Hy Team"],
