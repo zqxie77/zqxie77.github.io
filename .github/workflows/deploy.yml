@@ -29,21 +29,32 @@ jobs:
 
       - run: npm ci
 
-      - name: Fetch PeopleSearchBench stars
-        id: people-search-bench
+      - name: Fetch GitHub star counts
+        id: github-stars
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          stars=$(curl --fail --silent --show-error --retry 3 --retry-max-time 30 --max-time 10 \
-            --header "Authorization: Bearer $GH_TOKEN" \
-            https://api.github.com/repos/LessieAI/people-search-bench \
-            | jq -er '.stargazers_count | select(type == "number" and . >= 0 and floor == .)')
-          printf 'count=%s\n' "$stars" >> "$GITHUB_OUTPUT"
+          fetch_stars() {
+            curl --fail --silent --show-error --retry 3 --retry-max-time 30 --max-time 10 \
+              --header "Authorization: Bearer $GH_TOKEN" \
+              "https://api.github.com/repos/$1" \
+              | jq -er '.stargazers_count | select(type == "number" and . >= 0 and floor == .)'
+          }
+
+          people_search_bench_stars=$(fetch_stars LessieAI/people-search-bench)
+          printf 'people_search_bench=%s\n' "$people_search_bench_stars" >> "$GITHUB_OUTPUT"
+
+          if hee_stars=$(fetch_stars Halley-Lab/hee); then
+            printf 'hee=%s\n' "$hee_stars" >> "$GITHUB_OUTPUT"
+          else
+            echo '::warning::Could not refresh HEE stars. Using the built-in count.'
+          fi
 
       - run: npm run build
         env:
-          PEOPLE_SEARCH_BENCH_STARS: ${{ steps.people-search-bench.outputs.count }}
+          PEOPLE_SEARCH_BENCH_STARS: ${{ steps.github-stars.outputs.people_search_bench }}
+          HEE_STARS: ${{ steps.github-stars.outputs.hee }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

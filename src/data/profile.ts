@@ -118,6 +118,7 @@ export const openSourceProjects: Publication[] = [
     authors: ["HEE Contributors"],
     year: 2026,
     type: "release",
+    githubStars: Number(process.env.HEE_STARS || "62"),
     url: "https://halley-lab.github.io/hee/",
     links: {
       code: "https://github.com/Halley-Lab/hee",
