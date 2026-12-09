@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 const NAV_ITEMS = [
   { id: "about-me", label: "About Me" },
   { id: "news", label: "News" },
+  { id: "model-releases", label: "Models" },
   { id: "publications", label: "Publications" },
   { id: "projects", label: "Projects" },
   { id: "education", label: "Education" },
@@ -21,8 +22,7 @@ const NAV_ITEMS = [
   { id: "service", label: "Academic Service" },
 ] as const;
 
-/** How many links stay visible next to the hamburger on small screens. */
-const MOBILE_VISIBLE = 3;
+const MOBILE_SECTIONS = new Set(["about-me", "news", "publications"]);
 
 function useActiveSection() {
   const [active, setActive] = useState<string>(NAV_ITEMS[0].id);
@@ -63,7 +63,7 @@ export function Masthead() {
       <div className="mx-auto flex h-12 max-w-[1280px] items-center px-4">
         <a
           href="#about-me"
-          className="mr-8 hidden font-bold text-subtle hover:text-[#2f3437] md:block"
+          className="mr-8 hidden font-bold text-subtle hover:text-[#2f3437] lg:block"
         >
           Homepage
         </a>
@@ -72,12 +72,12 @@ export function Masthead() {
           aria-label="Sections"
           className="flex min-w-0 flex-1 items-center gap-x-7 text-[0.93rem] md:gap-x-4 lg:gap-x-7"
         >
-          {NAV_ITEMS.map(({ id, label }, i) => (
+          {NAV_ITEMS.map(({ id, label }) => (
             <a
               key={id}
               href={`#${id}`}
               aria-current={active === id ? "true" : undefined}
-              className={cn(linkClass(id), i >= MOBILE_VISIBLE && "hidden md:block")}
+              className={cn(linkClass(id), !MOBILE_SECTIONS.has(id) && "hidden md:block")}
             >
               {label}
             </a>
@@ -92,7 +92,7 @@ export function Masthead() {
             <MenuIcon className="size-5" />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-48">
-            {NAV_ITEMS.slice(MOBILE_VISIBLE).map(({ id, label }) => (
+            {NAV_ITEMS.filter(({ id }) => !MOBILE_SECTIONS.has(id)).map(({ id, label }) => (
               <DropdownMenuItem
                 key={id}
                 render={<a href={`#${id}`} />}

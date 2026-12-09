@@ -17,7 +17,7 @@ export const profile = {
     "Agentic Reinforcement Learning in complex interactive environments, with applications in tool-use, deep research, and code agents.",
   /** Venues named in the About Me paragraph. */
   highlightVenues: ["ACL", "EMNLP", "AAAI", "TOIS"],
-  lastUpdated: "2026-12-08",
+  lastUpdated: "2026-12-09",
   visitorCounter: {
     href: "https://www.easycounter.com/",
     src: "https://www.easycounter.com/counter.php?zexie",
@@ -139,12 +139,22 @@ export const projects: Publication[] = [
   },
 ];
 
-/** Generally newest first by paper acceptance, preprint posting, or public release date. */
-export const publications: Publication[] = [
+export type ModelRelease = Publication & {
+  url: string;
+  summary: string;
+  benchmark: { src: string; alt: string };
+};
+
+export const modelReleases: ModelRelease[] = [
   {
     title: "Hy4 flash",
     authors: ["Tencent Hy Team"],
-    venue: "Model Release",
+    summary:
+      "A 220B multimodal MoE with about 12B active parameters and a 1M-token context, built for everyday productivity tasks.",
+    benchmark: {
+      src: "/model-releases/hy4-flash.webp",
+      alt: "WorkIndex performance and task cost for Hy4 flash and comparison models",
+    },
     year: 2026,
     type: "release",
     url: "https://huggingface.co/tencent/Hy4-flash",
@@ -152,6 +162,7 @@ export const publications: Publication[] = [
       code: "https://github.com/Tencent-Hunyuan/Hy4-flash",
       website: "https://huggingface.co/tencent/Hy4-flash",
     },
+    linkLabels: { code: "GitHub", website: "Hugging Face" },
     bibtex: `@misc{tencent2026hy4flash,
   title        = {Hy4 flash},
   author       = {{Tencent Hy Team}},
@@ -163,7 +174,12 @@ export const publications: Publication[] = [
   {
     title: "Hy4",
     authors: ["Tencent Hy Team"],
-    venue: "Model Release",
+    summary:
+      "Tencent's flagship open-weight multimodal model for software engineering, agent workflows, and document tasks.",
+    benchmark: {
+      src: "/model-releases/hy4.webp",
+      alt: "Hy4 benchmark highlights compared with Hy4 preview and other models",
+    },
     year: 2026,
     type: "release",
     url: "https://huggingface.co/tencent/Hy4",
@@ -171,6 +187,7 @@ export const publications: Publication[] = [
       code: "https://github.com/Tencent-Hunyuan/Hy4",
       website: "https://huggingface.co/tencent/Hy4",
     },
+    linkLabels: { code: "GitHub", website: "Hugging Face" },
     bibtex: `@misc{tencent2026hy4,
   title        = {Hy4},
   author       = {{Tencent Hy Team}},
@@ -182,7 +199,12 @@ export const publications: Publication[] = [
   {
     title: "Hy4 preview",
     authors: ["Tencent Hy Team"],
-    venue: "Model Release",
+    summary:
+      "A 770B MoE preview with 49B active parameters, covering software engineering, game development, and scientific research.",
+    benchmark: {
+      src: "/model-releases/hy4-preview.webp",
+      alt: "Hy4 preview benchmark highlights across productivity and research tasks",
+    },
     year: 2026,
     type: "release",
     url: "https://huggingface.co/tencent/Hy4-preview",
@@ -190,6 +212,7 @@ export const publications: Publication[] = [
       code: "https://github.com/Tencent-Hunyuan/Hy4-preview",
       website: "https://huggingface.co/tencent/Hy4-preview",
     },
+    linkLabels: { code: "GitHub", website: "Hugging Face" },
     bibtex: `@misc{tencent2026hy4preview,
   title        = {Hy4 preview},
   author       = {{Tencent Hy Team}},
@@ -198,6 +221,44 @@ export const publications: Publication[] = [
   note         = {Model release}
 }`,
   },
+  {
+    title: "LingSante-3.1-flash",
+    authors: ["inclusionAI"],
+    summary:
+      "A 560B MoE with 25B active parameters and a 1M-token context for medical reasoning and long-horizon healthcare workflows.",
+    benchmark: {
+      src: "/model-releases/lingsante-3.1-flash.webp",
+      alt: "LingSante-3.1-flash benchmark overview",
+    },
+    year: 2026,
+    type: "release",
+    url: "https://huggingface.co/inclusionAI/LingSante-3.1-flash",
+    links: {
+      website: "https://huggingface.co/inclusionAI/LingSante-3.1-flash",
+    },
+    linkLabels: { website: "Hugging Face" },
+  },
+  {
+    title: "Ling-3.0-flash-Sante",
+    authors: ["inclusionAI"],
+    summary:
+      "A 124B model with 5.1B active parameters and a 256K-token context for medical reasoning and tool-assisted healthcare research.",
+    benchmark: {
+      src: "/model-releases/ling-3.0-flash-sante.webp",
+      alt: "Ling-3.0-flash-Sante benchmark overview across healthcare, reasoning, and agent tasks",
+    },
+    year: 2026,
+    type: "release",
+    url: "https://huggingface.co/inclusionAI/Ling-3.0-flash-Sante",
+    links: {
+      website: "https://huggingface.co/inclusionAI/Ling-3.0-flash-Sante",
+    },
+    linkLabels: { website: "Hugging Face" },
+  },
+];
+
+/** Generally newest first by paper acceptance, preprint posting, or public release date. */
+export const publications: Publication[] = [
   {
     title: "From Delegation to Coordination: Learning Efficient Multi-Agent Deep Research",
     authors: [
@@ -239,30 +300,6 @@ export const publications: Publication[] = [
       paper: "https://aclanthology.org/2026.findings-emnlp.517/",
       code: "https://github.com/AQ-MedAI/AntAFu-DeepResearch",
     },
-  },
-  {
-    title: "LingSante-3.1-flash",
-    authors: ["inclusionAI"],
-    venue: "Model Release",
-    year: 2026,
-    type: "release",
-    url: "https://huggingface.co/inclusionAI/LingSante-3.1-flash",
-    links: {
-      website: "https://huggingface.co/inclusionAI/LingSante-3.1-flash",
-    },
-    linkLabels: { website: "Hugging Face" },
-  },
-  {
-    title: "Ling-3.0-flash-Sante",
-    authors: ["inclusionAI"],
-    venue: "Model Release",
-    year: 2026,
-    type: "release",
-    url: "https://huggingface.co/inclusionAI/Ling-3.0-flash-Sante",
-    links: {
-      website: "https://huggingface.co/inclusionAI/Ling-3.0-flash-Sante",
-    },
-    linkLabels: { website: "Hugging Face" },
   },
   {
     title:

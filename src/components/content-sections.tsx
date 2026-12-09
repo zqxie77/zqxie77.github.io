@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Fragment } from "react";
 
 import { BibtexToggle } from "@/components/bibtex-toggle";
@@ -11,6 +12,7 @@ import {
   education,
   honorsAndAwards,
   isCoFirst,
+  modelReleases,
   news,
   profile,
   projects,
@@ -135,8 +137,37 @@ function Authors({ authors }: { authors: string[] }) {
   });
 }
 
-function PublicationEntry({ pub }: { pub: Publication }) {
+function PublicationLinks({ pub, leadingSeparator = false }: { pub: Publication; leadingSeparator?: boolean }) {
   const links = LINK_ORDER.filter((kind) => pub.links[kind]);
+  if (links.length === 0 && !pub.bibtex) return null;
+
+  return (
+    <>
+      {leadingSeparator && " "}
+      <span className="inline-block max-w-full">
+        {links.map((kind, index) => (
+          <Fragment key={kind}>
+            {index > 0 && " "}{(leadingSeparator || index > 0) && <>|&nbsp;</>}
+            <ExternalLink href={pub.links[kind]!} className="prose-link font-bold">
+              {pub.linkLabels?.[kind] ?? LINK_LABELS[kind]}
+              {kind === "code" && pub.githubStars !== undefined && (
+                <GitHubStars repositoryUrl={pub.links[kind]!} initialCount={pub.githubStars} />
+              )}
+            </ExternalLink>
+          </Fragment>
+        ))}
+        {pub.bibtex && (
+          <>
+            {links.length > 0 && " "}{(leadingSeparator || links.length > 0) && <>|&nbsp;</>}
+            <BibtexToggle bibtex={pub.bibtex} />
+          </>
+        )}
+      </span>
+    </>
+  );
+}
+
+function PublicationEntry({ pub }: { pub: Publication }) {
   const badge = [pub.venue, pub.year, pub.track].filter(Boolean).join(" ");
   const titleHref = pub.url ?? pub.links.paper;
 
@@ -151,31 +182,51 @@ function PublicationEntry({ pub }: { pub: Publication }) {
       )}
       , <Authors authors={pub.authors} />
       {pub.role && <span className="whitespace-nowrap"> ({pub.role})</span>}
-      {links.length > 0 || pub.bibtex ? (
-        <>
-          {" "}
-          <span className="inline-block max-w-full">
-            {links.map((kind, index) => (
-              <Fragment key={kind}>
-                {index > 0 ? " " : null}|&nbsp;
-                <ExternalLink href={pub.links[kind]!} className="prose-link font-bold">
-                  {pub.linkLabels?.[kind] ?? LINK_LABELS[kind]}
-                  {kind === "code" && pub.githubStars !== undefined && (
-                    <GitHubStars repositoryUrl={pub.links[kind]!} initialCount={pub.githubStars} />
-                  )}
-                </ExternalLink>
-              </Fragment>
-            ))}
-            {pub.bibtex ? (
-              <>
-                {links.length > 0 ? " " : null}|&nbsp;
-                <BibtexToggle bibtex={pub.bibtex} />
-              </>
-            ) : null}
-          </span>
-        </>
-      ) : null}
+      <PublicationLinks pub={pub} leadingSeparator />
     </li>
+  );
+}
+
+export function ModelReleasesSection() {
+  return (
+    <section id="model-releases" aria-labelledby="model-releases-title">
+      <SectionTitle id="model-releases" emoji="🚀">
+        Model Releases
+      </SectionTitle>
+      <ul className="divide-y divide-rule">
+        {modelReleases.map((model) => (
+          <li
+            key={model.title}
+            className="grid items-center gap-x-5 gap-y-3 py-4 first:pt-0 last:pb-0 sm:grid-cols-[minmax(0,14.5rem)_minmax(0,1fr)]"
+          >
+            <ExternalLink
+              href={model.benchmark.src}
+              className="relative block h-36 overflow-hidden rounded-md border border-rule bg-white lg:h-40"
+            >
+              <Image
+                src={model.benchmark.src}
+                alt={model.benchmark.alt}
+                fill
+                sizes="(min-width: 640px) 14.5rem, calc(100vw - 2rem)"
+                className="object-contain p-1.5"
+              />
+            </ExternalLink>
+            <div className="min-w-0 space-y-1">
+              <h2 className="text-base leading-snug font-semibold">
+                <ExternalLink href={model.url}>{model.title}</ExternalLink>
+              </h2>
+              <p className="text-sm text-subtle">
+                <Authors authors={model.authors} /> · {model.year}
+              </p>
+              <p>{model.summary}</p>
+              <div className="text-sm">
+                <PublicationLinks pub={model} />
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
