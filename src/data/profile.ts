@@ -175,7 +175,7 @@ export const modelReleases: ModelRelease[] = [
     title: "Hy4",
     authors: ["Tencent Hy Team"],
     summary:
-      "Tencent's flagship open-weight multimodal model for software engineering, agent workflows, and document tasks.",
+      "Tencent's flagship open-weight multimodal model for software engineering, agent workflows, and document tasks. Its 770B-parameter language backbone activates 49B parameters per token and supports a 1M-token context.",
     benchmark: {
       src: "/model-releases/hy4.webp",
       alt: "Hy4 benchmark highlights compared with Hy4 preview and other models",
