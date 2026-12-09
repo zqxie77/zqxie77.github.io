@@ -107,6 +107,11 @@
   }
 }
 
+html:has(.benchmark-dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
 /* Keep browser-injected DOI badges from breaking publication rows. */
 #publications .easyScholarDOI {
   display: none;

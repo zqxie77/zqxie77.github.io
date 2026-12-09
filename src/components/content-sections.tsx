@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { Fragment } from "react";
 
+import { BenchmarkPreview } from "@/components/benchmark-preview";
 import { BibtexToggle } from "@/components/bibtex-toggle";
 import { GitHubStars } from "@/components/github-stars";
 import {
@@ -199,18 +199,7 @@ export function ModelReleasesSection() {
             key={model.title}
             className="grid items-center gap-x-5 gap-y-3 py-4 first:pt-0 last:pb-0 sm:grid-cols-[minmax(0,14.5rem)_minmax(0,1fr)]"
           >
-            <ExternalLink
-              href={model.benchmark.src}
-              className="relative block h-36 overflow-hidden rounded-md border border-rule bg-white lg:h-40"
-            >
-              <Image
-                src={model.benchmark.src}
-                alt={model.benchmark.alt}
-                fill
-                sizes="(min-width: 640px) 14.5rem, calc(100vw - 2rem)"
-                className="object-contain p-1.5"
-              />
-            </ExternalLink>
+            <BenchmarkPreview title={model.title} {...model.benchmark} />
             <div className="min-w-0 space-y-1">
               <h2 className="text-base leading-snug font-semibold">
                 <ExternalLink href={model.url}>{model.title}</ExternalLink>
