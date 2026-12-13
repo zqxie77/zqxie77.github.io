@@ -17,7 +17,7 @@ export const profile = {
     "Agentic Reinforcement Learning in complex interactive environments, with applications in tool-use, deep research, and code agents.",
   /** Venues named in the About Me paragraph. */
   highlightVenues: ["ACL", "EMNLP", "AAAI", "TOIS"],
-  lastUpdated: "2026-12-09",
+  lastUpdated: "2026-12-13",
   visitorCounter: {
     href: "https://www.easycounter.com/",
     src: "https://www.easycounter.com/counter.php?zexie",
@@ -145,6 +145,8 @@ export type ModelRelease = Publication & {
   benchmark: { src: string; alt: string };
 };
 
+const lingSanteReportUrl = "https://arxiv.org/abs/2612.16318";
+
 export const modelReleases: ModelRelease[] = [
   {
     title: "Hy4 flash",
@@ -234,9 +236,10 @@ export const modelReleases: ModelRelease[] = [
     type: "release",
     url: "https://huggingface.co/inclusionAI/LingSante-3.1-flash",
     links: {
+      paper: lingSanteReportUrl,
       website: "https://huggingface.co/inclusionAI/LingSante-3.1-flash",
     },
-    linkLabels: { website: "Hugging Face" },
+    linkLabels: { paper: "Technical Report", website: "Hugging Face" },
   },
   {
     title: "Ling-3.0-flash-Sante",
@@ -259,6 +262,15 @@ export const modelReleases: ModelRelease[] = [
 
 /** Generally newest first by paper acceptance, preprint posting, or public release date. */
 export const publications: Publication[] = [
+  {
+    title: "LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence",
+    authors: ["LingSante Team"],
+    role: "Zequn Xie, contributor",
+    venue: "Technical Report",
+    year: 2026,
+    type: "preprint",
+    links: { paper: lingSanteReportUrl },
+  },
   {
     title: "From Delegation to Coordination: Learning Efficient Multi-Agent Deep Research",
     authors: [
