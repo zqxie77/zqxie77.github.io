@@ -17,7 +17,7 @@ export const profile = {
     "Agentic Reinforcement Learning in complex interactive environments, with applications in tool-use, deep research, and code agents.",
   /** Venues named in the About Me paragraph. */
   highlightVenues: ["ACL", "EMNLP", "AAAI", "TOIS"],
-  lastUpdated: "2026-12-13",
+  lastUpdated: "2026-12-14",
   visitorCounter: {
     href: "https://www.easycounter.com/",
     src: "https://www.easycounter.com/counter.php?zexie",
@@ -269,7 +269,11 @@ export const publications: Publication[] = [
     venue: "Technical Report",
     year: 2026,
     type: "preprint",
-    links: { paper: lingSanteReportUrl },
+    links: {
+      paper: lingSanteReportUrl,
+      website: "https://huggingface.co/papers/2612.16318",
+    },
+    linkLabels: { website: "Hugging Face Daily Papers (1st on Dec 14)" },
   },
   {
     title: "From Delegation to Coordination: Learning Efficient Multi-Agent Deep Research",
