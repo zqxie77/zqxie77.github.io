@@ -38,6 +38,10 @@ export type NewsItem = { date: string; text: string };
 /** Newest first. `text` supports **bold** markers. */
 export const news: NewsItem[] = [
   {
+    date: "2026.12.14",
+    text: "🎉 The **LingSante-3.1-flash** technical report ranked **1st** on Hugging Face Daily Papers.",
+  },
+  {
     date: "2026.10",
     text: "Serving as an **Area Chair** for ACL Rolling Review (ARR), October 2026.",
   },
