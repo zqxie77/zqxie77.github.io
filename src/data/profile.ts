@@ -404,13 +404,19 @@ export const publications: Publication[] = [
   },
   {
     title:
-      "DPDV: Dual-Pathway and Dual-View Representation Learning for Bridging Information Asymmetry",
+      "DPDV: Dual-Pathway and Dual-View Representation Learning for Bridging Information Asymmetry in Text-Video Retrieval",
     authors: ["Zequn Xie", "Xin Liu", "Fangming Feng", "Boyun Zhang", "Tao Jin"],
     venue: "ACL",
     year: 2026,
     track: "Main",
+    highlight: "Selected for Oral Presentation, Presented as Virtual Poster",
     type: "conference",
-    links: {},
+    links: {
+      paper: "https://aclanthology.org/2026.acl-long.244/",
+      website:
+        "https://underline.io/lecture/148993-dpdv-dual-pathway-and-dual-view-representation-learning-for-bridging-information-asymmetry-in-text-video-retrieval",
+    },
+    linkLabels: { website: "Presentation" },
   },
   {
     title:
