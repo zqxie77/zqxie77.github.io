@@ -413,10 +413,7 @@ export const publications: Publication[] = [
     type: "conference",
     links: {
       paper: "https://aclanthology.org/2026.acl-long.244/",
-      website:
-        "https://underline.io/lecture/148993-dpdv-dual-pathway-and-dual-view-representation-learning-for-bridging-information-asymmetry-in-text-video-retrieval",
     },
-    linkLabels: { website: "Presentation" },
   },
   {
     title:
