@@ -409,7 +409,7 @@ export const publications: Publication[] = [
     venue: "ACL",
     year: 2026,
     track: "Main",
-    highlight: "Selected for Oral Presentation, Presented as Virtual Poster",
+    highlight: "Selected for Oral Presentation",
     type: "conference",
     links: {
       paper: "https://aclanthology.org/2026.acl-long.244/",
