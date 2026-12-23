@@ -146,7 +146,7 @@ export const projects: Publication[] = [
 export type ModelRelease = Publication & {
   url: string;
   summary: string;
-  benchmark: { src: string; alt: string };
+  benchmark: { src: string; alt: string; previewAspectRatio?: number };
 };
 
 const lingSanteReportUrl = "https://arxiv.org/abs/2612.16318";
@@ -253,6 +253,7 @@ export const modelReleases: ModelRelease[] = [
     benchmark: {
       src: "/model-releases/ling-3.0-flash-sante.webp",
       alt: "Ling-3.0-flash-Sante benchmark overview across healthcare, reasoning, and agent tasks",
+      previewAspectRatio: 1345 / 520,
     },
     year: 2026,
     type: "release",
