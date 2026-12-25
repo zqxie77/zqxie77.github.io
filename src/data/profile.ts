@@ -93,7 +93,14 @@ export const honorsAndAwards = [
   },
 ];
 
-export type LinkKind = "paper" | "code" | "website" | "contributors" | "productHunt";
+export type LinkKind =
+  | "paper"
+  | "code"
+  | "huggingFace"
+  | "leaderboard"
+  | "website"
+  | "contributors"
+  | "productHunt";
 
 export type Publication = {
   title: string;
@@ -152,8 +159,14 @@ export const projects: Project[] = [
     year: 2026,
     type: "release",
     url: "https://3dgameagentbench.github.io/",
-    links: { website: "https://3dgameagentbench.github.io/team.html" },
-    linkLabels: { website: "Team" },
+    links: {
+      paper: "https://arxiv.org/abs/2612.41291",
+      code: "https://github.com/suyoumo/3DGameAgentBench",
+      huggingFace: "https://huggingface.co/papers/2612.41291",
+      leaderboard: "https://3dgameagentbench.github.io/#leaderboard",
+      website: "https://3dgameagentbench.github.io/team.html",
+    },
+    linkLabels: { code: "GitHub", website: "Team" },
     figure: {
       src: "/projects/3dgameagentbench-overview.png",
       alt: "3DGameAgentBench overview showing the genres of its 65 games and the agent leaderboard",
