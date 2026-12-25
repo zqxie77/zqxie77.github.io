@@ -197,10 +197,12 @@ function PublicationEntry({ pub, figure }: { pub: Publication; figure?: Benchmar
           <div className="leading-snug font-semibold">{title}</div>
           <div className="text-sm">{credits}</div>
         </div>
-        <div className="relative w-full max-w-xs sm:order-1 sm:max-w-none">
-          <BenchmarkPreview title={pub.title} {...figure} />
-          <span className="venue-badge pointer-events-none absolute top-1 left-1 z-10">{badge}</span>
-        </div>
+        <BenchmarkPreview
+          title={pub.title}
+          badge={badge}
+          className="w-full max-w-xs sm:order-1 sm:max-w-none"
+          {...figure}
+        />
       </li>
     );
   }
@@ -225,13 +227,13 @@ export function ModelReleasesSection() {
             key={model.title}
             className="grid items-center gap-x-5 gap-y-3 py-4 first:pt-0 last:pb-0 sm:grid-cols-[minmax(0,14.5rem)_minmax(0,1fr)]"
           >
-            <BenchmarkPreview title={model.title} {...model.benchmark} />
+            <BenchmarkPreview title={model.title} badge={String(model.year)} {...model.benchmark} />
             <div className="min-w-0 space-y-1">
               <h2 className="text-base leading-snug font-semibold">
                 <ExternalLink href={model.url}>{model.title}</ExternalLink>
               </h2>
               <p className="text-sm text-subtle">
-                <Authors authors={model.authors} /> · {model.year}
+                <Authors authors={model.authors} />
               </p>
               <p>{model.summary}</p>
               <div className="text-sm">

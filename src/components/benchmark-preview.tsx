@@ -5,16 +5,20 @@ import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { useId, useRef, useState } from "react";
 
-type BenchmarkPreviewProps = BenchmarkImage & { title: string };
+type BenchmarkPreviewProps = BenchmarkImage & {
+  title: string;
+  badge: string;
+  className?: string;
+};
 
-export function BenchmarkPreview({ title, src, alt, previewAspectRatio }: BenchmarkPreviewProps) {
+export function BenchmarkPreview({ title, src, alt, previewAspectRatio, badge, className }: BenchmarkPreviewProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const [zoomed, setZoomed] = useState(false);
   const hasPreviewAspectRatio = previewAspectRatio !== undefined;
 
   return (
-    <>
+    <div className={cn("relative", className)}>
       <button
         type="button"
         aria-label={`Enlarge ${title} benchmark image`}
@@ -37,6 +41,7 @@ export function BenchmarkPreview({ title, src, alt, previewAspectRatio }: Benchm
           className={hasPreviewAspectRatio ? "object-cover object-top" : "object-contain p-1.5"}
         />
       </button>
+      <span className="venue-badge pointer-events-none absolute top-1 left-1 z-10">{badge}</span>
       <dialog
         ref={dialog}
         aria-labelledby={titleId}
@@ -82,6 +87,6 @@ export function BenchmarkPreview({ title, src, alt, previewAspectRatio }: Benchm
           </div>
         </div>
       </dialog>
-    </>
+    </div>
   );
 }
