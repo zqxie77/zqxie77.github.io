@@ -4,6 +4,7 @@ import { BenchmarkPreview } from "@/components/benchmark-preview";
 import { BibtexToggle } from "@/components/bibtex-toggle";
 import { GitHubStars } from "@/components/github-stars";
 import {
+  type BenchmarkImage,
   type LinkKind,
   type Publication,
   SELF_NAME,
@@ -168,12 +169,11 @@ function PublicationLinks({ pub, leadingSeparator = false }: { pub: Publication;
   );
 }
 
-function PublicationEntry({ pub, children }: { pub: Publication; children?: React.ReactNode }) {
+function PublicationEntry({ pub, figure }: { pub: Publication; figure?: BenchmarkImage }) {
   const badge = [pub.venue, pub.year, pub.track].filter(Boolean).join(" ");
   const titleHref = pub.url ?? pub.links.paper;
-
-  return (
-    <li className="pl-0.5">
+  const title = (
+    <>
       <span className="venue-badge">{badge}</span>{" "}
       {pub.highlight ? <span className="text-award">({pub.highlight}) </span> : null}
       {titleHref ? (
@@ -181,10 +181,33 @@ function PublicationEntry({ pub, children }: { pub: Publication; children?: Reac
       ) : (
         <span className="font-medium text-[#2f3437]">{pub.title}</span>
       )}
-      , <Authors authors={pub.authors} />
+    </>
+  );
+  const credits = (
+    <>
+      <Authors authors={pub.authors} />
       {pub.role && <span className="whitespace-nowrap"> ({pub.role})</span>}
       <PublicationLinks pub={pub} leadingSeparator />
-      {children}
+    </>
+  );
+
+  if (figure) {
+    return (
+      <li className="grid list-none items-center gap-x-5 gap-y-2 py-2 sm:grid-cols-[minmax(0,14.5rem)_minmax(0,1fr)]">
+        <div className="min-w-0 space-y-1 sm:order-2">
+          <div className="leading-snug font-semibold">{title}</div>
+          <div className="text-sm">{credits}</div>
+        </div>
+        <div className="w-full max-w-xs sm:order-1 sm:max-w-none">
+          <BenchmarkPreview title={pub.title} {...figure} />
+        </div>
+      </li>
+    );
+  }
+
+  return (
+    <li className="pl-0.5">
+      {title}, {credits}
     </li>
   );
 }
@@ -248,13 +271,7 @@ export function ProjectsSection() {
       </SectionTitle>
       <ul translate="no" className="notranslate list-disc space-y-2.5 pl-6">
         {projects.map((project) => (
-          <PublicationEntry key={project.title} pub={project}>
-            {project.figure && (
-              <div className="mt-2 max-w-xl">
-                <BenchmarkPreview title={project.title} {...project.figure} />
-              </div>
-            )}
-          </PublicationEntry>
+          <PublicationEntry key={project.title} pub={project} figure={project.figure} />
         ))}
       </ul>
     </section>
