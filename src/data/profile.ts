@@ -93,7 +93,7 @@ export const honorsAndAwards = [
   },
 ];
 
-export type LinkKind = "paper" | "code" | "website" | "productHunt";
+export type LinkKind = "paper" | "code" | "website" | "contributors" | "productHunt";
 
 export type Publication = {
   title: string;
@@ -127,6 +127,25 @@ type Project = Publication & { figure?: BenchmarkImage };
 
 export const projects: Project[] = [
   {
+    title: "Frontier Life Science Bench 1.0",
+    authors: [
+      "Scaling",
+      "Jincheng Wang",
+      "Haodong Li",
+      "Xiao Cui",
+      "Yaxuan Hu",
+      "Zequn Xie",
+      "Ziqi Liu",
+    ],
+    year: 2026,
+    type: "release",
+    links: {
+      paper: "https://github.com/scalingx666-ai/frontier-life-science-1.0/blob/main/docs/paper.pdf",
+      code: "https://github.com/scalingx666-ai/frontier-life-science-1.0",
+    },
+    linkLabels: { code: "GitHub" },
+  },
+  {
     title: "3DGameAgentBench: Benchmarking Coding Agents on Iterative Multi-Turn 3D Game Development",
     authors: ["Zequn Xie"],
     role: "Core Team",
@@ -151,6 +170,7 @@ export const projects: Project[] = [
     links: {
       code: "https://github.com/Halley-Lab/hee",
       website: "https://halley-lab.github.io/hee/",
+      contributors: "https://halley-lab.github.io/hee/contributors.html",
     },
     linkLabels: { code: "GitHub", website: "Project Page" },
   },

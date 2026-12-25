@@ -24,10 +24,11 @@ const LINK_LABELS: Record<LinkKind, string> = {
   paper: "Paper",
   code: "Code",
   website: "Website",
+  contributors: "Contributors",
   productHunt: "Product Hunt",
 };
 
-const LINK_ORDER: LinkKind[] = ["paper", "code", "website", "productHunt"];
+const LINK_ORDER: LinkKind[] = ["paper", "code", "website", "contributors", "productHunt"];
 
 function SectionTitle({ id, emoji, children }: { id: string; emoji: string; children: React.ReactNode }) {
   return (
