@@ -202,7 +202,7 @@ function PublicationEntry({ pub, figure }: { pub: Publication; figure?: Benchmar
 
   if (figure) {
     return (
-      <li className="grid list-none items-center gap-x-5 gap-y-2 py-2 sm:grid-cols-[minmax(0,14.5rem)_minmax(0,1fr)]">
+      <li className="grid list-none items-center gap-x-5 gap-y-2 py-2 sm:grid-cols-[minmax(0,40%)_minmax(0,1fr)]">
         <div className="min-w-0 space-y-1 sm:order-2">
           <div className="leading-snug font-semibold">{title}</div>
           <div className="text-sm">{credits}</div>
@@ -210,7 +210,7 @@ function PublicationEntry({ pub, figure }: { pub: Publication; figure?: Benchmar
         <BenchmarkPreview
           title={pub.title}
           badge={badge}
-          className="w-full max-w-xs sm:order-1 sm:max-w-none"
+          className="sm:order-1"
           {...figure}
         />
       </li>
@@ -235,7 +235,7 @@ export function ModelReleasesSection() {
         {modelReleases.map((model) => (
           <li
             key={model.title}
-            className="grid items-center gap-x-5 gap-y-3 py-4 first:pt-0 last:pb-0 sm:grid-cols-[minmax(0,14.5rem)_minmax(0,1fr)]"
+            className="grid items-center gap-x-5 gap-y-3 py-4 first:pt-0 last:pb-0 sm:grid-cols-[minmax(0,40%)_minmax(0,1fr)]"
           >
             <BenchmarkPreview title={model.title} badge={String(model.year)} {...model.benchmark} />
             <div className="min-w-0 space-y-1">

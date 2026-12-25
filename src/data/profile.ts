@@ -199,6 +199,31 @@ const lingSanteReportUrl = "https://arxiv.org/abs/2612.16318";
 
 export const modelReleases: ModelRelease[] = [
   {
+    title: "Hy4.1 flash",
+    authors: ["Tencent Hy Team"],
+    summary:
+      "An open-weight multimodal MoE with 220B total parameters, 12B active per token, and up to 1M tokens of context. It supports knowledge work, frontend development, and computer use.",
+    benchmark: {
+      src: "/model-releases/hy4.1-flash.png",
+      alt: "Hy4.1 flash WorkIndex 2.0 scores versus cost per task for comparison models",
+    },
+    year: 2026,
+    type: "release",
+    url: "https://huggingface.co/tencent/Hy4.1-flash",
+    links: {
+      code: "https://github.com/Tencent-Hunyuan/Hy4.1-flash",
+      website: "https://huggingface.co/tencent/Hy4.1-flash",
+    },
+    linkLabels: { code: "GitHub", website: "Hugging Face" },
+    bibtex: `@misc{tencent2026hy41flash,
+  title        = {Hy4.1 flash},
+  author       = {{Tencent Hy Team}},
+  year         = {2026},
+  howpublished = {\\url{https://huggingface.co/tencent/Hy4.1-flash}},
+  note         = {Model release}
+}`,
+  },
+  {
     title: "Hy4 flash",
     authors: ["Tencent Hy Team"],
     summary:

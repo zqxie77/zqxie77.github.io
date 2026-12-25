@@ -23,23 +23,21 @@ export function BenchmarkPreview({ title, src, alt, previewAspectRatio, badge, c
         type="button"
         aria-label={`Enlarge ${title} benchmark image`}
         aria-haspopup="dialog"
-        className={cn(
-          "relative block w-full cursor-zoom-in overflow-hidden rounded-md border border-rule bg-white focus-visible:ring-2 focus-visible:ring-link focus-visible:ring-offset-2",
-          !hasPreviewAspectRatio && "h-36 lg:h-40",
-        )}
-        style={{ aspectRatio: previewAspectRatio }}
+        className="relative block w-full cursor-zoom-in overflow-hidden rounded-md border border-rule bg-white pt-5 focus-visible:ring-2 focus-visible:ring-link focus-visible:ring-offset-2"
         onClick={(event) => {
           event.currentTarget.focus({ preventScroll: true });
           dialog.current?.showModal();
         }}
       >
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          sizes="(min-width: 640px) 14.5rem, calc(100vw - 2rem)"
-          className={hasPreviewAspectRatio ? "object-cover object-top" : "object-contain p-1.5"}
-        />
+        <span className="relative block" style={{ aspectRatio: previewAspectRatio ?? 3 / 2 }}>
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes="(min-width: 1280px) 25rem, (min-width: 640px) 40vw, calc(100vw - 2rem)"
+            className={hasPreviewAspectRatio ? "object-cover object-top" : "object-contain p-1.5"}
+          />
+        </span>
       </button>
       <span className="venue-badge pointer-events-none absolute top-1 left-1 z-10">{badge}</span>
       <dialog
