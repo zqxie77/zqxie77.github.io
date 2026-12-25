@@ -38,6 +38,10 @@ export type NewsItem = { date: string; text: string };
 /** Newest first. `text` supports **bold** markers. */
 export const news: NewsItem[] = [
   {
+    date: "2026.12.25",
+    text: "🎉 The **3DGameAgentBench** paper ranked **1st** on Hugging Face Daily Papers.",
+  },
+  {
     date: "2026.12.14",
     text: "🎉 The **LingSante-3.1-flash** technical report ranked **1st** on Hugging Face Daily Papers.",
   },
@@ -166,7 +170,7 @@ export const projects: Project[] = [
       leaderboard: "https://3dgameagentbench.github.io/#leaderboard",
       website: "https://3dgameagentbench.github.io/team.html",
     },
-    linkLabels: { code: "GitHub", website: "Team" },
+    linkLabels: { code: "GitHub", huggingFace: "HF Papers (1st on Dec 25)", website: "Team" },
     figure: {
       src: "/projects/3dgameagentbench-overview.png",
       alt: "3DGameAgentBench overview showing the genres of its 65 games and the agent leaderboard",
