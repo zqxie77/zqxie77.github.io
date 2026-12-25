@@ -1,21 +1,17 @@
 "use client";
 
+import type { BenchmarkImage } from "@/data/profile";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { useId, useRef, useState } from "react";
 
-type BenchmarkPreviewProps = {
-  title: string;
-  src: string;
-  alt: string;
-  previewAspectRatio?: number;
-};
+type BenchmarkPreviewProps = BenchmarkImage & { title: string };
 
 export function BenchmarkPreview({ title, src, alt, previewAspectRatio }: BenchmarkPreviewProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const [zoomed, setZoomed] = useState(false);
-  const hasPreviewCrop = previewAspectRatio !== undefined;
+  const hasPreviewAspectRatio = previewAspectRatio !== undefined;
 
   return (
     <>
@@ -25,7 +21,7 @@ export function BenchmarkPreview({ title, src, alt, previewAspectRatio }: Benchm
         aria-haspopup="dialog"
         className={cn(
           "relative block w-full cursor-zoom-in overflow-hidden rounded-md border border-rule bg-white focus-visible:ring-2 focus-visible:ring-link focus-visible:ring-offset-2",
-          !hasPreviewCrop && "h-36 lg:h-40",
+          !hasPreviewAspectRatio && "h-36 lg:h-40",
         )}
         style={{ aspectRatio: previewAspectRatio }}
         onClick={(event) => {
@@ -38,7 +34,7 @@ export function BenchmarkPreview({ title, src, alt, previewAspectRatio }: Benchm
           alt={alt}
           fill
           sizes="(min-width: 640px) 14.5rem, calc(100vw - 2rem)"
-          className={hasPreviewCrop ? "object-cover object-top" : "object-contain p-1.5"}
+          className={hasPreviewAspectRatio ? "object-cover object-top" : "object-contain p-1.5"}
         />
       </button>
       <dialog

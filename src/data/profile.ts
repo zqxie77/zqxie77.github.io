@@ -117,7 +117,15 @@ export type Publication = {
   bibtex?: string;
 };
 
-export const projects: Publication[] = [
+export type BenchmarkImage = {
+  src: string;
+  alt: string;
+  previewAspectRatio?: number;
+};
+
+type Project = Publication & { figure?: BenchmarkImage };
+
+export const projects: Project[] = [
   {
     title: "3DGameAgentBench: Benchmarking Coding Agents on Iterative Multi-Turn 3D Game Development",
     authors: ["Zequn Xie"],
@@ -127,6 +135,11 @@ export const projects: Publication[] = [
     url: "https://3dgameagentbench.github.io/",
     links: { website: "https://3dgameagentbench.github.io/team.html" },
     linkLabels: { website: "Team" },
+    figure: {
+      src: "/projects/3dgameagentbench-overview.png",
+      alt: "3DGameAgentBench overview showing the genres of its 65 games and the agent leaderboard",
+      previewAspectRatio: 1152 / 523,
+    },
   },
   {
     title: "Humanity's Endless Exam: A Co-Evolving Benchmark for Proposing and Solving Open Problems",
@@ -146,7 +159,7 @@ export const projects: Publication[] = [
 export type ModelRelease = Publication & {
   url: string;
   summary: string;
-  benchmark: { src: string; alt: string; previewAspectRatio?: number };
+  benchmark: BenchmarkImage;
 };
 
 const lingSanteReportUrl = "https://arxiv.org/abs/2612.16318";

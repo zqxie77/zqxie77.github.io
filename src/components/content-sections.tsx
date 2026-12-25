@@ -167,7 +167,7 @@ function PublicationLinks({ pub, leadingSeparator = false }: { pub: Publication;
   );
 }
 
-function PublicationEntry({ pub }: { pub: Publication }) {
+function PublicationEntry({ pub, children }: { pub: Publication; children?: React.ReactNode }) {
   const badge = [pub.venue, pub.year, pub.track].filter(Boolean).join(" ");
   const titleHref = pub.url ?? pub.links.paper;
 
@@ -183,6 +183,7 @@ function PublicationEntry({ pub }: { pub: Publication }) {
       , <Authors authors={pub.authors} />
       {pub.role && <span className="whitespace-nowrap"> ({pub.role})</span>}
       <PublicationLinks pub={pub} leadingSeparator />
+      {children}
     </li>
   );
 }
@@ -246,7 +247,13 @@ export function ProjectsSection() {
       </SectionTitle>
       <ul translate="no" className="notranslate list-disc space-y-2.5 pl-6">
         {projects.map((project) => (
-          <PublicationEntry key={project.title} pub={project} />
+          <PublicationEntry key={project.title} pub={project}>
+            {project.figure && (
+              <div className="mt-2 max-w-xl">
+                <BenchmarkPreview title={project.title} {...project.figure} />
+              </div>
+            )}
+          </PublicationEntry>
         ))}
       </ul>
     </section>
