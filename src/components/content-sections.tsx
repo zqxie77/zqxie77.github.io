@@ -174,7 +174,6 @@ function PublicationEntry({ pub, figure }: { pub: Publication; figure?: Benchmar
   const titleHref = pub.url ?? pub.links.paper;
   const title = (
     <>
-      <span className="venue-badge">{badge}</span>{" "}
       {pub.highlight ? <span className="text-award">({pub.highlight}) </span> : null}
       {titleHref ? (
         <ExternalLink href={titleHref}>{pub.title}</ExternalLink>
@@ -198,8 +197,9 @@ function PublicationEntry({ pub, figure }: { pub: Publication; figure?: Benchmar
           <div className="leading-snug font-semibold">{title}</div>
           <div className="text-sm">{credits}</div>
         </div>
-        <div className="w-full max-w-xs sm:order-1 sm:max-w-none">
+        <div className="relative w-full max-w-xs sm:order-1 sm:max-w-none">
           <BenchmarkPreview title={pub.title} {...figure} />
+          <span className="venue-badge pointer-events-none absolute top-1 left-1 z-10">{badge}</span>
         </div>
       </li>
     );
@@ -207,6 +207,7 @@ function PublicationEntry({ pub, figure }: { pub: Publication; figure?: Benchmar
 
   return (
     <li className="pl-0.5">
+      <span className="venue-badge">{badge}</span>{" "}
       {title}, {credits}
     </li>
   );
