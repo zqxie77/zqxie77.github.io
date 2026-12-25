@@ -126,6 +126,7 @@ export type Publication = {
   githubStars?: number;
   /** Adds an expandable "BibTeX" entry with a copy button. */
   bibtex?: string;
+  figure?: BenchmarkImage;
 };
 
 export type BenchmarkImage = {
@@ -134,9 +135,7 @@ export type BenchmarkImage = {
   previewAspectRatio?: number;
 };
 
-type Project = Publication & { figure?: BenchmarkImage };
-
-export const projects: Project[] = [
+export const projects: Publication[] = [
   {
     title: "Frontier Life Science Bench 1.0",
     authors: [
@@ -155,27 +154,6 @@ export const projects: Project[] = [
       code: "https://github.com/scalingx666-ai/frontier-life-science-1.0",
     },
     linkLabels: { code: "GitHub" },
-  },
-  {
-    title: "3DGameAgentBench: Benchmarking Coding Agents on Iterative Multi-Turn 3D Game Development",
-    authors: ["Zequn Xie"],
-    role: "Core Team",
-    year: 2026,
-    type: "release",
-    url: "https://3dgameagentbench.github.io/",
-    links: {
-      paper: "https://arxiv.org/abs/2612.41291",
-      code: "https://github.com/suyoumo/3DGameAgentBench",
-      huggingFace: "https://huggingface.co/papers/2612.41291",
-      leaderboard: "https://3dgameagentbench.github.io/#leaderboard",
-      website: "https://3dgameagentbench.github.io/team.html",
-    },
-    linkLabels: { code: "GitHub", huggingFace: "HF Papers (1st on Dec 25)", website: "Team" },
-    figure: {
-      src: "/projects/3dgameagentbench-overview.png",
-      alt: "3DGameAgentBench overview showing the genres of its 65 games and the agent leaderboard",
-      previewAspectRatio: 1152 / 523,
-    },
   },
   {
     title: "Humanity's Endless Exam: A Co-Evolving Benchmark for Proposing and Solving Open Problems",
@@ -342,6 +320,26 @@ export const modelReleases: ModelRelease[] = [
 
 /** Generally newest first by paper acceptance, preprint posting, or public release date. */
 export const publications: Publication[] = [
+  {
+    title: "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+    authors: ["Yuanhang Xiao", "Weijia Zhang", "Qiyi Wang", "…", "Zequn Xie", "…"],
+    venue: "arXiv",
+    year: 2026,
+    type: "preprint",
+    links: {
+      paper: "https://arxiv.org/abs/2612.41291",
+      code: "https://github.com/suyoumo/3DGameAgentBench",
+      huggingFace: "https://huggingface.co/papers/2612.41291",
+      leaderboard: "https://3dgameagentbench.github.io/#leaderboard",
+      website: "https://3dgameagentbench.github.io/",
+    },
+    linkLabels: { code: "GitHub", huggingFace: "HF Papers (1st on Dec 25)", website: "Project Page" },
+    figure: {
+      src: "/projects/3dgameagentbench-overview.png",
+      alt: "3DGameAgentBench overview showing the genres of its 65 games and the agent leaderboard",
+      previewAspectRatio: 1152 / 523,
+    },
+  },
   {
     title: "LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence",
     authors: ["LingSante Team"],

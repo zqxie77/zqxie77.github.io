@@ -4,7 +4,6 @@ import { BenchmarkPreview } from "@/components/benchmark-preview";
 import { BibtexToggle } from "@/components/bibtex-toggle";
 import { GitHubStars } from "@/components/github-stars";
 import {
-  type BenchmarkImage,
   type LinkKind,
   type Publication,
   SELF_NAME,
@@ -179,7 +178,8 @@ function PublicationLinks({ pub, leadingSeparator = false }: { pub: Publication;
   );
 }
 
-function PublicationEntry({ pub, figure }: { pub: Publication; figure?: BenchmarkImage }) {
+function PublicationEntry({ pub }: { pub: Publication }) {
+  const { figure } = pub;
   const badge = [pub.venue, pub.year, pub.track].filter(Boolean).join(" ");
   const titleHref = pub.url ?? pub.links.paper;
   const title = (
@@ -284,7 +284,7 @@ export function ProjectsSection() {
       </SectionTitle>
       <ul translate="no" className="notranslate list-disc space-y-2.5 pl-6">
         {projects.map((project) => (
-          <PublicationEntry key={project.title} pub={project} figure={project.figure} />
+          <PublicationEntry key={project.title} pub={project} />
         ))}
       </ul>
     </section>
