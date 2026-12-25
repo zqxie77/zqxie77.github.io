@@ -14,8 +14,8 @@ import { cn } from "@/lib/utils";
 const NAV_ITEMS = [
   { id: "about-me", label: "About Me" },
   { id: "news", label: "News" },
-  { id: "model-releases", label: "Models" },
   { id: "publications", label: "Publications" },
+  { id: "model-releases", label: "Models" },
   { id: "projects", label: "Projects" },
   { id: "education", label: "Education" },
   { id: "honors-and-awards", label: "Honors and Awards" },

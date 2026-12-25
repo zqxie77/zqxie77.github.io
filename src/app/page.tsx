@@ -21,8 +21,8 @@ export default function Home() {
         <main className="min-w-0 flex-1 pt-5 lg:pt-0">
           <AboutSection />
           <NewsSection />
-          <ModelReleasesSection />
           <PublicationsSection />
+          <ModelReleasesSection />
           <ProjectsSection />
           <EducationSection />
           <HonorsAndAwardsSection />
